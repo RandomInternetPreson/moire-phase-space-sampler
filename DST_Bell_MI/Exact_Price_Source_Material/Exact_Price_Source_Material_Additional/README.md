@@ -21,8 +21,30 @@ run in seconds to minutes on commodity hardware.
 - `exact_frontier_lp.py` — the S = 2·sqrt(2) section over the complete 81-strategy
   space (Fig. 1): exact LP values vs. the closed form and the falsified additive
   hypothesis.
-- `price_surface_lp.py` — the full surface M(S, eta_eff) on the 32-point grid
+- `price_surface_lp_v2.py` — the full surface M(S, eta_eff) on the 32-point grid
   (S in [2.1, 3.4], eta_eff in [0.85, 1]); verifies Eq. (1) to machine precision.
+  This is the script named in the paper from v9. It is the same computation as
+  `price_surface_lp.py` (the name used through v8, kept here unchanged), but writes
+  `price_surface.npz` to the current directory; the older script ends by saving to a
+  path that exists only on the machine it was written on.
+- `check_issue1_proof_v4.py` — check of the proof of the price-surface theorem
+  (paper v9; Conjecture 1 in v1–v8). The proof is due to Viktor Levin, who posted it
+  as issue #1 of this repository. Part A: the two facts on the 81 strategies, and that
+  the strategies with sum_i t_i = 0 are exactly the seventeen of the paper's classes
+  C_1..C_4, D and N. Part B: the three constructions in exact `Fraction` arithmetic at
+  5,246 points of 0 <= S <= 4, 0 < eta_eff <= 1, against every constraint of the linear
+  program, with each correlator also required to equal sigma_i S/4; includes the six
+  points of Corollary 1. Part C: the linear program itself, with the correlators free
+  and pinned, at 72 points with eta_eff from 0.30 to 1 and S from 0 to 4 (max
+  difference from Eq. (1): 3.6e-16). Part D: unequal efficiencies eta_A, eta_B (extension
+  (b) in Sec. 3 of the paper): the bound 6M >= eta_A eta_B (S+2) - 2(eta_A + eta_B) is attained by the
+  adjusted construction, exactly, at 686 points where it is positive, and the linear
+  program equals max{0, bound/6} at 75 points, zero region included. Part E: correlators
+  pinned individually (extension (a) in Sec. 3): the construction is exact at 600 points
+  where Eq. (1) is positive, and the linear program with pinned correlators equals
+  max{0, Eq. (1) at the largest CHSH combination} at 115 points (40 positive, 15 where
+  another sign pattern is the largest, 60 in the zero region). Runs in about 25 seconds;
+  `check_issue1_proof_v4_output.txt` is the reference output.
 - `md_floor_lp.py` — Hall's floor at eta_eff = 1 for the deterministic sign model
   (the M = (S − 2)/6 edge).
 
@@ -32,7 +54,7 @@ run in seconds to minutes on commodity hardware.
   symbolically. Certifies M(2·sqrt(2), 9/10) = (27·sqrt(2) − 33)/100 with matching
   primal and dual objectives.
 - `certify_ladder.py` — Corollary 1. The same pipeline in plain `Fraction` arithmetic
-  at the six rational (S, eta_eff) points: 1/60, 1/12, 209/4800, 369/2000, 2489/24000,
+  at the six rational (S, eta_eff) points: 1/60, 1/12, 209/4800, 69/2000, 2489/24000,
   1003/12000.
 
 The certificates are reconstructed and verified in exact arithmetic at runtime: running
